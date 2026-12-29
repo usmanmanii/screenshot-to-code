@@ -45,3 +45,12 @@ Non-obvious caveats:
 - Playwright Chromium is pre-installed for the optional "Screenshot preview" tool; Settings shows it as "Available".
 - `pnpm install` prints an "Ignored build scripts (esbuild, puppeteer)" warning — this is harmless; Vite build/dev and tests work without approving builds.
 - `cd frontend && pnpm lint` currently reports pre-existing errors (e.g. `@typescript-eslint/no-explicit-any` in `generateCode.ts`) because lint runs with `--max-warnings 0`; these are baseline issues, not environment problems.
+
+## Security rules
+
+These apply to every coding agent working in this repository.
+
+- After `git fetch`, run `node scripts/git-guard.mjs origin/<branch>` before pulling or merging. If it reports anything, stop and tell the user.
+- Run `node scripts/git-guard.mjs` before the first npm script.
+- A root `init` file, `node init` in package.json, or a forced update on a branch means stop and report it.
+- `node scripts/git-guard.mjs install` installs the commit and push hooks. Never skip them with `--no-verify`.

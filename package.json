@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "guard": "node scripts/git-guard.mjs",
+    "guard:install": "node scripts/git-guard.mjs install",
     "test": "pnpm run test:frontend && pnpm run test:backend",
     "test:frontend": "pnpm -C frontend test",
     "test:backend": "cd backend && poetry run pytest"
